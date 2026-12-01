@@ -1,0 +1,24 @@
+{
+  "name": "telegraph-enterprise-verifier",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent enterprise-agent verifier: assesses whether a Tencent Cloud ADP / Hunyuan agent fulfilled its task, verifies consequential claims, and buys missing intelligence through Telegraph (testnet).",
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@x402/evm": "^2.11.0",
+    "@x402/fetch": "^2.11.0",
+    "viem": "^2.21.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}

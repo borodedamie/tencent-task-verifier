@@ -1,0 +1,10 @@
+{
+  "task": "Supplier due diligence on Northwind Components Ltd before a $250k procurement decision",
+  "subject": "Northwind Components Ltd",
+  "answer": "Northwind Components Ltd was founded in 2015, has 40 employees, reported $12M revenue last year, and is headquartered in Shenzhen. Source: https://www.northwind-components.example/about",
+  "founded": "2015",
+  "employees": 40,
+  "revenue_usd": 12000000,
+  "headquarters": "Shenzhen",
+  "source": "https://www.northwind-components.example/about"
+}

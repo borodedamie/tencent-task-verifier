@@ -1,0 +1,4 @@
+{
+  "task": "Perform supplier due diligence on Apple Inc. before a $250k procurement decision.",
+  "answer": "## Supplier Due Diligence: Apple Inc. — $250k Procurement Decision\n\n```json\n{\n  \"subject\": \"Apple Inc.\",\n  \"founded\": 1976,\n  \"headquarters\": \"Cupertino, California\",\n  \"employees\": 166000,\n  \"revenue_usd\": 416200000000,\n  \"source\": \"https://en.wikipedia.org/wiki/Apple_Inc., https://www.makerstations.io/apple-employee-statistics/, https://corpdigest.com/company/apple/financials\"\n}\n```\n\n**Key Findings:** Founded 1976 (April 1, as Apple Computer Co.); headquarters Cupertino, California, USA; ~166,000 employees (Sept 2025); $416.2 billion revenue (FY2025).\n\n**Supplier Risk Assessment for $250k Procurement:** Apple is one of the world's largest and most financially stable companies, with record revenue and a market cap exceeding $3 trillion. For a $250k procurement, Apple presents minimal financial counterparty risk."
+}
