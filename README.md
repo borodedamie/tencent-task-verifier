@@ -11,6 +11,68 @@ information, and emit a verdict with receipts.
 before any purchase; without escrow every miner returns HTTP 402. This repo makes **no
 purchases by default** — a `Purchaser` is only wired after explicit spend approval.
 
+## Quickstart: install & use
+
+### What you need
+
+1. **Node 20+**.
+2. **A Tencent Cloud account** with an ADP app: create the app → **Publish** (status
+   运行中/Running) → **调用 (Call) → 调用信息** → copy the **AppKey**.
+   (Mainland and international accounts both work — see `TENCENT_REGION`.)
+3. **Optional, for paid verification:** a Telegraph testnet wallet with escrow pre-funded
+   (test USDC from the faucet). Without it the verifier still runs — free truth sources only,
+   and unverifiable claims come back as `needs-more-intelligence`.
+
+### Install
+
+```bash
+git clone <repo-url> && cd telegraph-enterprise-verifier
+npm install && npm run build
+cp .env.example .env    # then fill in at least TENCENT_ADP_APP_KEY
+```
+
+### Use
+
+```bash
+# 1. Full live run: calls your published ADP agent on three enterprise tasks
+#    (supplier due-diligence, contract risk, investment memo), verifies every claim,
+#    buys intelligence when free sources can't answer, prints verdicts + receipts.
+TENCENT_PLATFORM=adp TASK_ID=demo node scripts/run-tencent.mjs
+
+# 2. No-spend run: verify a saved agent output with free truth sources only.
+SAMPLE_FILE=apple-adp-output.json node scripts/verify-sample.mjs
+
+# 3. Library: put the verifier between your agent and your decision-maker.
+```
+
+```ts
+import { verifyAgent } from "telegraph-enterprise-verifier";
+
+const result = await verifyAgent({
+  subject: "supplier-due-diligence",
+  rawOutput: agentOutput, // raw Tencent ADP/Hunyuan JSON or markdown
+  purchaser,              // omit for no spend
+});
+// result.verdict: "pass" | "fail" | "needs-more-intelligence"
+// result.claims[].evidence: why each claim was confirmed or contradicted
+// result.receipts: on-chain receipt + signal hash for every paid check
+```
+
+### What you get back
+
+Per claim: `supported` / `contradicted` / `unknown` with a human-readable reason
+(e.g. *"answer says employee_count is 164000 but the claim asserts 166000"*), plus an
+overall verdict and a receipt for every paid check. Every purchase is appended to
+`ledger.jsonl` (gitignored) keyed by task id + content hash, so a re-run never pays twice.
+
+### Switching platform / region
+
+| Env | Meaning |
+| --- | --- |
+| `TENCENT_PLATFORM=adp\|hunyuan` | which Tencent product to call (default `adp`) |
+| `TENCENT_REGION=intl\|cn` | ADP endpoint: international vs mainland account |
+| `TENCENT_HUNYUAN_MODEL` | Hunyuan MaaS service ID (must be a **Running** service) |
+
 ## Layout
 
 ```
@@ -18,17 +80,27 @@ src/
   verify/            # neutral verifier core
     task.ts          # TaskVerification contract
     decompose.ts     # task + output -> consequential claims
-    truth-source.ts  # keyless public-API adapters (first: GitHub check suites)
+    truth-source.ts  # keyless public-API adapters (GitHub check suites, https sources)
     evidence.ts      # claim -> evidence (truth source OR purchased answer)
+    judge.ts         # deterministic answer -> supported/contradicted/unknown (no LLM)
+    purchase.ts      # idempotent, budget-guarded Telegraph purchases + receipts
     verdict.ts       # go/no-go + missing info
   payments/          # vendored from telegraph-pr-agent (attribution header in each file)
   subjects/
     tencent-adp.ts   # adapter for Tencent Cloud ADP / Hunyuan outputs (only ecosystem-specific code)
+  tencent/
+    client.ts        # live ADP chat (SSE) + Hunyuan chat clients
   index.ts           # verifyAgent() entry point
+scripts/
+  run-tencent.mjs    # live end-to-end demo across three enterprise tasks
+  verify-sample.mjs  # no-spend verification of a saved agent output
+  verify-live.mjs    # no-spend fixture + approved purchaser (escrow) loop
 docs/
   HANDOVER.md        # source-of-truth handover note
   PLAN.md            # implementation order
   EVIDENCE.md        # receipt / signal evidence format
+  WALKTHROUGH.md     # recorded-demo script
+.env.example         # copy to .env; all keys + tunables documented
 ```
 
 ## How it works
