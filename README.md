@@ -15,7 +15,7 @@ purchases by default** — a `Purchaser` is only wired after explicit spend appr
 
 ### What you need
 
-1. **Node 20+**.
+1. **Node 22.20+** (required by the x402 payment client).
 2. **A Tencent Cloud account** with an ADP app: create the app → **Publish** (status
    运行中/Running) → **调用 (Call) → 调用信息** → copy the **AppKey**.
    (Mainland and international accounts both work — see `TENCENT_REGION`.)
@@ -26,7 +26,8 @@ purchases by default** — a `Purchaser` is only wired after explicit spend appr
 ### Install
 
 ```bash
-git clone <repo-url> && cd telegraph-enterprise-verifier
+git clone https://github.com/borodedamie/tencent-task-verifier.git
+cd tencent-task-verifier
 npm install && npm run build
 cp .env.example .env    # then fill in at least TENCENT_ADP_APP_KEY
 ```
