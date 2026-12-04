@@ -5,17 +5,13 @@ Total runtime: ~4 minutes. Everything is live on testnet — no mock data.
 
 ## 0. The one-sentence pitch (10s)
 
-> "Enterprises run Tencent ADP agents to do real work — supplier checks, contract reviews,
-> investment memos. Nobody independently verifies whether the agent actually got it right.
-> We built that verifier, and we show it catching real mistakes, live."
+"Enterprises run Tencent ADP agents to do real work — supplier checks, contract reviews, investment memos. Nobody independently verifies whether the agent actually got it right. We built that verifier, and we show it catching real mistakes, live."
 
 ## 1. The problem (30s)
 
 Show a Tencent ADP agent answer (the Apple due-diligence JSON in `samples/`).
 
-> "This is a real Tencent agent answering a supplier due-diligence task. It looks confident
-> and complete. But is it *right*? A human can't re-check every number, and the agent itself
-> is not a reliable judge of its own output. So we built an independent verifier."
+"This is a real Tencent agent answering a supplier due-diligence task. It looks confident and complete. But is it *right*? A human can't re-check every number, and the agent itself is not a reliable judge of its own output. So we built an independent verifier."
 
 ## 2. The loop (45s)
 

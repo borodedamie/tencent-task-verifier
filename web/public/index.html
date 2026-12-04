@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tencent Task Verifier — the audit desk for AI agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f2ecdf; --paper2:#eae2d0; --card:#faf6ec; --ink:#211d16; --ink2:#5c554a;
+    --line:#d5cab4; --red:#a83a28; --green:#2e6b46; --amber:#a97b28; --stamp:#8e2f20;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+    --serif:"Newsreader",Georgia,serif; --display:"Fraunces",Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font:17px/1.6 var(--serif);
+    background-image:
+      radial-gradient(1200px 500px at 85% -100px, rgba(169,123,40,.09), transparent 60%),
+      radial-gradient(900px 420px at -100px 30%, rgba(46,107,70,.07), transparent 60%);
+  }
+  /* paper grain */
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");}
+  .wrap{max-width:1020px;margin:0 auto;padding:34px 22px 110px;position:relative}
+
+  /* ---------- masthead ---------- */
+  .rule{border:none;border-top:3px solid var(--ink);margin:0}
+  .rule.thin{border-top-width:1px;margin:6px 0 0}
+  .masthead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+    padding:10px 2px;color:var(--ink2);font:12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+  .nameplate{font-family:var(--display);font-weight:640;font-size:clamp(44px,8.5vw,84px);line-height:.95;
+    letter-spacing:-.015em;margin:26px 0 4px;font-variation-settings:"SOFT" 40,"WONK" 1}
+  .nameplate em{font-style:normal;color:var(--red)}
+  .tagline{font-size:clamp(17px,2.4vw,21px);color:var(--ink2);max-width:62ch;margin:10px 0 0;font-style:italic}
+  .stamps-row{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 4px}
+  .stamp{font:600 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;
+    border:2.5px solid var(--stamp);color:var(--stamp);border-radius:4px;transform:rotate(-2deg);
+    mix-blend-mode:multiply;opacity:.92}
+  .stamp.green{border-color:var(--green);color:var(--green);transform:rotate(1.6deg)}
+  .stamp.ink{border-color:var(--ink2);color:var(--ink2);transform:rotate(-1deg)}
+
+  /* ---------- folder tabs ---------- */
+  nav{display:flex;gap:6px;margin:40px 0 0;padding:0 4px;flex-wrap:wrap}
+  nav button{font:600 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
+    background:var(--paper2);color:var(--ink2);border:1px solid var(--line);border-bottom:none;
+    padding:13px 20px 15px;border-radius:10px 10px 0 0;transform:translateY(1px);transition:.18s}
+  nav button:hover{color:var(--ink);background:var(--card)}
+  nav button.on{background:var(--card);color:var(--ink);border-color:var(--ink);border-bottom:1px solid var(--card);
+    transform:translateY(2px)}
+  .desk{background:var(--card);border:1px solid var(--ink);border-radius:0 12px 12px 12px;padding:26px 26px 34px;
+    box-shadow:0 18px 40px -28px rgba(33,29,22,.45)}
+  section{display:none}section.on{display:block;animation:fadein .35s ease}
+  @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ---------- case files ---------- */
+  .ledger-strip{display:flex;flex-wrap:wrap;gap:0;border:1.5px dashed var(--ink2);border-radius:8px;
+    margin:4px 0 26px;background:var(--paper);overflow:hidden}
+  .ledger-strip .stat{flex:1 1 140px;padding:14px 18px;border-right:1.5px dashed var(--line)}
+  .ledger-strip .stat:last-child{border-right:none}
+  .stat b{display:block;font-family:var(--display);font-weight:600;font-size:30px;line-height:1.1}
+  .stat span{font:11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+  .note{color:var(--ink2);font-size:15px;max-width:74ch}
+  .file{position:relative;border:1px solid var(--line);border-radius:10px;background:var(--paper);
+    padding:22px 24px 20px;margin-bottom:22px}
+  .file::before{content:attr(data-ref);position:absolute;top:-11px;left:18px;background:var(--card);
+    padding:0 8px;font:600 11px/22px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+  .file-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .file-head h3{font-family:var(--display);font-weight:600;font-size:23px;margin:2px 0 0}
+  .verdict-stamp{font:700 15px/1.35 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+    padding:12px 18px;border:3px solid currentColor;border-radius:6px;transform:rotate(-3deg);
+    mix-blend-mode:multiply;animation:thud .5s cubic-bezier(.2,1.6,.4,1) both;
+    max-width:100%;min-width:0;text-align:center;word-break:break-word}
+  @keyframes thud{0%{transform:rotate(-14deg) scale(2.1);opacity:0}60%{opacity:1}100%{transform:rotate(-3deg) scale(1)}}
+  .v-pass{color:var(--green)} .v-fail{color:var(--red)} .v-needs-more-intelligence{color:var(--amber)}
+  .task-q{font-style:italic;color:var(--ink2);font-size:15px;margin:8px 0 14px;max-width:78ch}
+  .claim{display:grid;grid-template-columns:34px minmax(0,1fr);overflow-wrap:anywhere;gap:0 12px;padding:13px 0;border-top:1px solid var(--line)}
+  .mark{font:700 19px/1.35 var(--mono)}
+  .m-supported{color:var(--green)} .m-contradicted{color:var(--red)} .m-unknown{color:var(--amber)}
+  .claim .text{font-weight:600;font-size:16px}
+  .claim .why{color:var(--ink2);font-size:14.5px;margin-top:2px}
+  .claim .src{font:12px/1.5 var(--mono);color:var(--ink2);margin-top:3px}
+  .claim .src a{color:var(--red);text-decoration:none;border-bottom:1px dotted}
+  .receipts{margin-top:18px;border-top:2px dashed var(--ink2);padding-top:14px}
+  .receipts h4{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:0 0 10px}
+  .receipt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:13px/1.7 var(--mono);
+    padding:8px 12px;margin-bottom:8px;background:var(--paper2);border-radius:4px;position:relative}
+  .receipt::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:5px;
+    background:radial-gradient(circle at 3px 0, transparent 3px, var(--paper) 3.2px);background-size:8px 6px}
+  .receipt code{font-size:12px;color:var(--ink2);word-break:break-all}
+  .paid{color:var(--green);font-weight:600}
+
+  /* ---------- forms ---------- */
+  label{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);display:block;margin:18px 0 8px}
+  input,textarea{width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;
+    padding:13px 14px;font:14px/1.55 var(--mono)}
+  textarea{min-height:190px;resize:vertical}
+  input:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:1px}
+  .btn{font:600 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;
+    background:var(--ink);color:var(--paper);border:none;border-radius:8px;padding:14px 24px;margin:16px 8px 0 0;
+    transition:.15s;box-shadow:3px 3px 0 rgba(33,29,22,.25)}
+  .btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 rgba(33,29,22,.3)}
+  .btn:active{transform:translate(2px,2px);box-shadow:none}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--line)}
+  .btn:disabled{opacity:.45;cursor:wait;transform:none;box-shadow:none}
+  .status{margin-top:14px;font:13px/1.6 var(--mono);color:var(--amber)}
+  #result-slot .file{animation:fadein .4s ease}
+
+  /* ---------- method ---------- */
+  .flow{font:13.5px/2 var(--mono);background:var(--paper);border:1px solid var(--line);border-radius:8px;
+    padding:18px 20px;overflow-x:auto;white-space:pre}
+  h2.sect{font-family:var(--display);font-weight:600;font-size:26px;margin:30px 0 8px}
+  pre.cmd{font:13px/1.7 var(--mono);background:var(--ink);color:#e8e0cd;border-radius:8px;padding:16px 18px;overflow-x:auto}
+  a.plain{color:var(--red)}
+  footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    font:11px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  @media (max-width:640px){ .desk{padding:18px 14px} .file{padding:18px 14px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <span>Independent verification · est. 2026</span>
+    <span>Telegraph Hackathon Season II — Use Case #3</span>
+  </div>
+  <hr class="rule">
+  <hr class="rule thin">
+
+  <h1 class="nameplate">Tencent Task <em>Verifier</em></h1>
+  <p class="tagline">Does your enterprise AI agent actually do the job? We break its answer into
+  individual claims, interrogate each one against independent sources, and file the verdict —
+  with a reason per claim and a receipt per paid check.</p>
+
+  <div class="stamps-row">
+    <span class="stamp">Deterministic judge · no LLM</span>
+    <span class="stamp green">This desk spends no money</span>
+    <span class="stamp ink">Receipts on-chain</span>
+  </div>
+
+  <nav>
+    <button data-tab="results" class="on">Case Files</button>
+    <button data-tab="try">Submit an Answer</button>
+    <button data-tab="agent">Live Agent</button>
+    <button data-tab="about">Method</button>
+  </nav>
+
+  <div class="desk">
+
+    <!-- ============ CASE FILES ============ -->
+    <section id="results" class="on">
+      <div class="ledger-strip" id="stats"></div>
+      <p class="note">Real runs, filed as captured: a published Tencent Cloud ADP agent answered
+      three enterprise tasks; consequential claims that free sources couldn't settle were
+      fact-checked by independent Telegraph miners paid from testnet escrow. The verdicts below
+      replay those recorded answers through the same deterministic judge — viewing costs nothing.</p>
+      <div id="reports"></div>
+    </section>
+
+    <!-- ============ TRY ============ -->
+    <section id="try">
+      <h2 class="sect" style="margin-top:4px">Submit an agent answer for audit</h2>
+      <p class="note">Paste the raw output of a Tencent ADP / Hunyuan agent (JSON, or markdown with
+      an embedded JSON block). The desk decomposes it into claims and probes every source link and
+      public API it can reach — free, no key, nothing stored.</p>
+      <label for="try-task">The task the agent was given (optional)</label>
+      <input id="try-task" placeholder="Perform supplier due diligence on Acme Corp before a $250k purchase.">
+      <label for="try-output">Agent answer</label>
+      <textarea id="try-output" placeholder='{"subject":"Acme Corp","founded":1998,"headquarters":"Berlin","source":"https://acme.example"}'></textarea>
+      <button class="btn" id="try-btn">File for verification</button>
+      <div class="status" id="status"></div>
+      <div id="result-slot"></div>
+    </section>
+
+    <!-- ============ LIVE AGENT ============ -->
+    <section id="agent">
+      <h2 class="sect" style="margin-top:4px">Ask the live Tencent agent, then audit it</h2>
+      <p class="note">Runs one of three enterprise tasks against our published Tencent Cloud ADP
+      agent (multi-agent mode, web search enabled), then verifies the answer with free checks.
+      Takes up to a minute; five runs per visitor per hour. Paid fact-checking of the result
+      happens in the local CLI, not on this desk.</p>
+      <button class="btn" data-task="supplier">Supplier due-diligence</button>
+      <button class="btn ghost" data-task="contract">Contract risk review</button>
+      <button class="btn ghost" data-task="investment">Investment memo</button>
+      <div class="status" id="status2"></div>
+      <div id="agent-slot"></div>
+    </section>
+
+    <!-- ============ METHOD ============ -->
+    <section id="about">
+      <h2 class="sect" style="margin-top:4px">The method</h2>
+      <div class="flow">agent answer → decompose into claims → free truth sources first
+→ (locally) buy independent answers via Telegraph miners → deterministic judge
+→ pass / fail / needs-more-intelligence + receipts</div>
+      <p class="note" style="margin-top:16px">The judge never guesses: a claim is <b>supported</b>
+      only when an independent answer states the value, <b>contradicted</b> only when it states a
+      different one, otherwise <b>unknown</b> — which is exactly why its
+      “needs more intelligence” verdicts can be trusted.</p>
+      <h2 class="sect">Run the full pipeline yourself</h2>
+<pre class="cmd">git clone https://github.com/borodedamie/tencent-task-verifier.git
+cd tencent-task-verifier
+npm install && npm run build
+cp .env.example .env   # add your ADP AppKey (+ wallet key for paid checks)
+TENCENT_PLATFORM=adp TASK_ID=demo node scripts/run-tencent.mjs</pre>
+      <p class="note">Paid checks cost 0.01–0.02 test USDC each on Ethereum Sepolia via the
+      Telegraph escrow rail; the ledger guarantees a re-run never pays twice. Maintained by
+      <a class="plain" href="https://github.com/borodedamie">borodedamie</a> — issues and new
+      truth-source adapters welcome.</p>
+    </section>
+
+  </div>
+
+  <footer>
+    <span>Tencent Task Verifier · open source</span>
+    <span id="clock">the audit desk is open</span>
+  </footer>
+</div>
+
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
+const MARK = {supported:"✓", contradicted:"✗", unknown:"?"};
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.remove("on"));
+  document.querySelectorAll("section").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); $(b.dataset.tab).classList.add("on");
+});
+
+function claimHtml(c) {
+  const e = c.evidence;
+  return `<div class="claim">
+    <div class="mark m-${c.status}">${MARK[c.status] ?? "?"}</div>
+    <div>
+      <div class="text">${esc(c.text)}</div>
+      ${e ? `<div class="why">${esc(e.detail)}</div>
+        <div class="src">${e.via === "purchased" ? "PAID CHECK · MINER " + esc(e.sourceId) : esc(e.via).toUpperCase()}
+        ${e.url ? ` · <a href="${esc(e.url)}" target="_blank" rel="noopener">evidence</a>` : ""}</div>` : ""}
+    </div>
+  </div>`;
+}
+
+function fileHtml(r, ref) {
+  return `<div class="file" data-ref="${esc(ref)}">
+    <div class="file-head">
+      <div><h3>${esc(r.subject || r.id || "Submitted answer")}</h3></div>
+      <span class="verdict-stamp v-${r.verdict}">${esc(r.verdict).replace(/-/g, " ")}</span>
+    </div>
+    ${r.task ? `<div class="task-q">Task: “${esc(r.task).slice(0, 220)}${r.task.length > 220 ? "…" : ""}”</div>` : ""}
+    ${r.claims.map(claimHtml).join("")}
+    ${r.receipts && r.receipts.length ? `<div class="receipts"><h4>Receipts — recorded on-chain</h4>
+      ${r.receipts.map(x => `<div class="receipt">
+        <span>miner <b>${esc(x.minerId)}</b> · <span class="paid">${esc(x.amountUsdc)} USDC</span></span>
+        <code>${esc(x.receiptHash)}</code></div>`).join("")}</div>` : ""}
+  </div>`;
+}
+
+fetch("/api/reports").then(r => r.json()).then(d => {
+  $("stats").innerHTML =
+    `<div class="stat"><b>${d.totals.purchases}</b><span>paid checks filed</span></div>
+     <div class="stat"><b>${d.totals.miners}</b><span>independent miners</span></div>
+     <div class="stat"><b>${d.totals.usdc}</b><span>test USDC spent</span></div>
+     <div class="stat"><b>${d.reports.length}</b><span>enterprise tasks audited</span></div>`;
+  $("reports").innerHTML = d.reports.map((r, i) =>
+    fileHtml(r, `Case №${String(i + 1).padStart(2, "0")} · ${r.id}`)).join("");
+}).catch(() => { $("reports").innerHTML = '<p class="note">Reports unavailable — the desk drawer is stuck. Retry shortly.</p>'; });
+
+$("try-btn").onclick = async () => {
+  const out = $("try-output").value.trim();
+  if (!out) { $("status").textContent = "Nothing to file — paste an agent answer first."; return; }
+  $("try-btn").disabled = true; $("status").textContent = "auditing claims…";
+  try {
+    const res = await fetch("/api/verify", { method: "POST",
+      headers: {"content-type": "application/json"},
+      body: JSON.stringify({ output: out, task: $("try-task").value }) });
+    const d = await res.json();
+    if (d.error) throw new Error(d.error);
+    $("status").textContent = "";
+    $("result-slot").innerHTML = fileHtml({ ...d, receipts: [] }, "Fresh audit · free checks only");
+  } catch (e) { $("status").textContent = "error: " + e.message; }
+  $("try-btn").disabled = false;
+};
+
+document.querySelectorAll("#agent [data-task]").forEach(b => b.onclick = async () => {
+  document.querySelectorAll("#agent [data-task]").forEach(x => x.disabled = true);
+  $("status2").textContent = "querying the live Tencent agent — allow up to a minute…";
+  try {
+    const res = await fetch("/api/run-live", { method: "POST",
+      headers: {"content-type": "application/json"},
+      body: JSON.stringify({ taskId: b.dataset.task }) });
+    const d = await res.json();
+    if (d.error) throw new Error(d.error);
+    $("status2").textContent = "";
+    $("agent-slot").innerHTML = fileHtml({ ...d, receipts: [] }, "Live agent · free checks");
+  } catch (e) { $("status2").textContent = "note: " + e.message; }
+  document.querySelectorAll("#agent [data-task]").forEach(x => x.disabled = false);
+});
+</script>
+</body>
+</html>

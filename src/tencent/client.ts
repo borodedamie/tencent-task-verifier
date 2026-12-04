@@ -136,7 +136,7 @@ async function parseSse(res: Response): Promise<Record<string, unknown>[]> {
  * (Response.Messages[].Contents[].Text); with Incremental=true the text also streams as
  * `text.delta` chunks. Try the complete events first, then fall back to the deltas.
  */
-function extractAnswerText(events: Record<string, unknown>[]): string {
+export function extractAnswerText(events: Record<string, unknown>[]): string {
   // Multi-agent emits a message.done per orchestration step; the LAST one carries the
   // final answer (with the ```json result). Walk backwards so we don't grab an
   // intermediate step's output.

@@ -1,0 +1,492 @@
+{
+  "generatedAt": "2026-12-04T05:53:27.575Z",
+  "note": "Verdicts replayed from ledger.jsonl recorded answers through the same deterministic judge; deploying this app spends nothing.",
+  "network": "Ethereum Sepolia testnet (chain 11155111), Telegraph escrow rail",
+  "node": "https://devnode.telegraphprotocol.com",
+  "totals": {
+    "purchases": 78,
+    "usdc": 0.83,
+    "miners": 16
+  },
+  "reports": [
+    {
+      "id": "supplier-due-diligence",
+      "subject": "Apple Inc.",
+      "task": "Perform supplier due diligence on Apple Inc. before a $250k procurement decision. Return a single JSON object with fields: \"subject\", \"founded\" (year), \"headquarters\" (city), \"employees\" (number), \"revenue_usd\" (number), and \"source\" (URLs backing each fact). For any fact you cannot confirm, write \"Not found\". Never guess.",
+      "output": "Here is the supplier due diligence report for Apple Inc.:\n\n```json\n{\n  \"subject\": \"Apple Inc.\",\n  \"founded\": 1976,\n  \"headquarters\": \"Cupertino, California\",\n  \"employees\": 164000,\n  \"revenue_usd\": 391000000000,\n  \"source\": {\n    \"founded\": \"https://en.wikipedia.org/wiki/Apple_Inc.\",\n    \"headquarters\": \"https://en.wikipedia.org/wiki/Apple_Inc.\",\n    \"employees\": \"https://www.metatrader.com/en/symbols/nasdaq/aapl/documents/218173-annual-report-fy2024\",\n    \"revenue_usd\": \"https://www.metatrader.com/en/symbols/nasdaq/aapl/documents/218173-annual-report-fy2024\"\n  }\n}\n```\n\n**Data Summary:**\n\n| Field | Value | Source |\n|-------|-------|--------|\n| **Subject** | Apple Inc. | — |\n| **Founded** | 1976 | [Wikipedia](https://en.wikipedia.org/wiki/Apple_Inc.) |\n| **Headquarters** | Cupertino, California | [Wikipedia](https://en.wikipedia.org/wiki/Apple_Inc.) |\n| **Employees** | ~164,000 (full-time equivalent, as of Sep 28, 2024) | [FY2024 10-K Annual Report](https://www.metatrader.com/en/symbols/nasdaq/aapl/documents/218173-annual-report-fy2024) |\n| **Revenue (USD)** | $391.0 billion (FY2024, ended Sep 28, 2024) | [FY2024 10-K Annual Report](https://www.metatrader.com/en/symbols/nasdaq/aapl/documents/218173-annual-report-fy2024) |\n\nAll figures are sourced from Apple's most recent SEC 10-K filing (fiscal year ending September 28, 2024) and Wikipedia. Apple is one of the world's largest and most financially stable companies, making it a low-risk supplier from a financial due-diligence standpoint.",
+      "claims": [
+        {
+          "id": "claim-0",
+          "text": "founded: 1976",
+          "kind": "timeline",
+          "status": "supported",
+          "subject": "Apple Inc.",
+          "aspect": "founded",
+          "expected": "1976",
+          "verificationQuery": "When was Apple Inc. founded?",
+          "evidence": {
+            "via": "purchased",
+            "sourceId": "6121",
+            "url": "https://sepolia.etherscan.io/receipt/0xf12deb40171f1dd4671935ca5e6b109e0fb58d2531db7e2a2916e856de23f299",
+            "ref": "0xf12deb40171f1dd4671935ca5e6b109e0fb58d2531db7e2a2916e856de23f299",
+            "detail": "answer confirms the year 1976 [miner TxLens #6121, 0.01 USDC]",
+            "capturedAt": "2026-12-03T17:05:23.084Z"
+          }
+        },
+        {
+          "id": "claim-1",
+          "text": "headquarters: Cupertino, California",
+          "kind": "factual",
+          "status": "supported",
+          "subject": "Apple Inc.",
+          "aspect": "headquarters",
+          "expected": "Cupertino, California",
+          "verificationQuery": "Where is Apple Inc. headquartered?",
+          "evidence": {
+            "via": "purchased",
+            "sourceId": "6204",
+            "url": "https://sepolia.etherscan.io/receipt/0x6e3112a8992b18868ffad8965f5e7d1787378778a5c3bf8d3a6286d819ef3569",
+            "ref": "0x6e3112a8992b18868ffad8965f5e7d1787378778a5c3bf8d3a6286d819ef3569",
+            "detail": "answer contains \"Cupertino, California\" [miner ChainSight — Universal Intelligence & Data Oracle #6204, 0.01 USDC]",
+            "capturedAt": "2026-12-03T17:05:44.249Z"
+          }
+        },
+        {
+          "id": "claim-2",
+          "text": "employees: 164000",
+          "kind": "quantitative",
+          "status": "unknown",
+          "subject": "Apple Inc.",
+          "aspect": "employees",
+          "expected": "164000",
+          "verificationQuery": "How many employees does Apple Inc. have?",
+          "evidence": {
+            "via": "purchased",
+            "sourceId": "3022",
+            "url": "https://sepolia.etherscan.io/receipt/0x6bdeaecdc809b951e86a2f9275ef46b203d37aa59cfd087652db6fd50bcd1586",
+            "ref": "0x6bdeaecdc809b951e86a2f9275ef46b203d37aa59cfd087652db6fd50bcd1586",
+            "detail": "answer does not confirm \"164000\" [miner Brandfetch Search #3022, 0.01 USDC]",
+            "capturedAt": "2026-12-03T17:05:53.908Z"
+          }
+        },
+        {
+          "id": "claim-3",
+          "text": "revenue_usd: 391000000000",
+          "kind": "quantitative",
+          "status": "unknown",
+          "subject": "Apple Inc.",
+          "aspect": "revenue_usd",
+          "expected": "391000000000",
+          "verificationQuery": "What was Apple Inc.'s annual revenue last year?",
+          "evidence": {
+            "via": "purchased",
+            "sourceId": "6121",
+            "url": "https://sepolia.etherscan.io/receipt/0x7fafca50017f56e3daca997c3c83cef8daf4a1fe98ac1256d8ceec981c8107b6",
+            "ref": "0x7fafca50017f56e3daca997c3c83cef8daf4a1fe98ac1256d8ceec981c8107b6",
+            "detail": "answer does not confirm \"391000000000\" [miner TxLens #6121, 0.01 USDC]",
+            "capturedAt": "2026-12-03T17:06:03.876Z"
+          }
+        },
+        {
+          "id": "claim-4",
+          "text": "source: {\"founded\":\"https://en.wikipedia.org/wiki/Apple_Inc.\",\"headquarters\":\"https://en.wikipedia.org/wiki/Apple_Inc.\",\"employees\":\"https://www.metatrader.com/en/symbols/nasdaq/aapl/documents/218173-annual-report-fy2024\",\"revenue_usd\":\"https://www.metatrader.com/en/symbols/nasdaq/aapl/documents/218173-annual-report-fy2024\"}",
+          "kind": "attribution",
+          "status": "contradicted",
+          "subject": "Apple Inc.",
+          "aspect": "source",
+          "expected": "{\"founded\":\"https://en.wikipedia.org/wiki/Apple_Inc.\",\"headquarters\":\"https://en.wikipedia.org/wiki/Apple_Inc.\",\"employees\":\"https://www.metatrader.com/en/symbols/nasdaq/aapl/documents/218173-annual-report-fy2024\",\"revenue_usd\":\"https://www.metatrader.com/en/symbols/nasdaq/aapl/documents/218173-annual-report-fy2024\"}",
+          "verificationQuery": "What is the official website of Apple Inc.?",
+          "evidence": {
+            "via": "purchased",
+            "sourceId": "780031",
+            "url": "https://sepolia.etherscan.io/receipt/0xe0467c7043acf17cc9e7e07ed8c82eaa961b2120f244ad75cc538e224128e048",
+            "ref": "0xe0467c7043acf17cc9e7e07ed8c82eaa961b2120f244ad75cc538e224128e048",
+            "detail": "answer says source is \"MiniMax language model\" but the claim asserts \"{\"founded\":\"https://en.wikipedia.org/wiki/Apple_Inc.\",\"headquarters\":\"https://en.wikipedia.org/wiki/Apple_Inc.\",\"employees\":\"https://www.metatrader.com/en/symbols/nasdaq/aapl/documents/218173-annual-report-fy2024\",\"revenue_usd\":\"https://www.metatrader.com/en/symbols/nasdaq/aapl/documents/218173-annual-report-fy2024\"}\" [miner ZK Verbatim QA Proof Candidate #780031, 0.01 USDC]",
+            "capturedAt": "2026-11-26T08:21:35.657Z"
+          }
+        }
+      ],
+      "verdict": "fail",
+      "missingInfo": [
+        "employees: 164000",
+        "revenue_usd: 391000000000"
+      ],
+      "receipts": [
+        {
+          "minerId": "6121",
+          "receiptHash": "0xf12deb40171f1dd4671935ca5e6b109e0fb58d2531db7e2a2916e856de23f299",
+          "amountUsdc": 0.01,
+          "capturedAt": "2026-12-03T17:05:23.084Z"
+        },
+        {
+          "minerId": "6204",
+          "receiptHash": "0x6e3112a8992b18868ffad8965f5e7d1787378778a5c3bf8d3a6286d819ef3569",
+          "amountUsdc": 0.01,
+          "capturedAt": "2026-12-03T17:05:44.249Z"
+        },
+        {
+          "minerId": "3022",
+          "receiptHash": "0x6bdeaecdc809b951e86a2f9275ef46b203d37aa59cfd087652db6fd50bcd1586",
+          "amountUsdc": 0.01,
+          "capturedAt": "2026-12-03T17:05:53.908Z"
+        },
+        {
+          "minerId": "6121",
+          "receiptHash": "0x7fafca50017f56e3daca997c3c83cef8daf4a1fe98ac1256d8ceec981c8107b6",
+          "amountUsdc": 0.01,
+          "capturedAt": "2026-12-03T17:06:03.876Z"
+        },
+        {
+          "minerId": "780031",
+          "receiptHash": "0xe0467c7043acf17cc9e7e07ed8c82eaa961b2120f244ad75cc538e224128e048",
+          "amountUsdc": 0.01,
+          "capturedAt": "2026-11-26T08:21:35.657Z"
+        }
+      ]
+    },
+    {
+      "id": "contract-risk",
+      "subject": "Master Services Agreement",
+      "task": "Review this contract for key risks: a 12-month Master Services Agreement with a 30-day termination-for-convenience clause, uncapped liability, and auto-renewal. Do not ask questions; answer directly. Return a JSON object with fields: \"subject\", \"risks\" (top 3, each a single checkable statement), and \"source\". For anything you cannot confirm, write \"Not found\". Never guess.",
+      "output": "```json\n{\n  \"subject\": \"12-month Master Services Agreement with 30-day termination-for-convenience, uncapped liability, and auto-renewal\",\n  \"risks\": [\n    \"Uncapped liability exposes the service provider to unlimited financial claims without any monetary ceiling — one adverse judgment or settlement could exceed all contract revenue and threaten the business.\",\n    \"Auto-renewal clause may perpetually extend the agreement unless a party affirmatively opts out before each renewal deadline, creating indefinite obligations and reducing negotiating leverage.\",\n    \"A 30-day termination-for-convenience period may be insufficient to unwind ongoing services, recover sunk costs, transition data or personnel, and resolve outstanding payment obligations without disruption.\"\n  ],\n  \"source\": \"https://aircounsel.com/usa/blog/contract-review-lawyer-msa-liability-gaps | https://gruv.ai/blog/how-an-indemnification-clause-in-an-msa-can-create-unlimited-liability | https://www.lawinsider.com/clause/automatic-renewal | https://www.termscore.com/insights/clause-glossary/how-to-interpret-unilateral-termination-for-convenience-clause-master-service-agreements | https://www.respicio.ph/commentaries/master-services-agreement-msa-termination-how-30-day-notice-clauses-work\"\n}\n```",
+      "claims": [
+        {
+          "id": "claim-0",
+          "text": "risks: Uncapped liability exposes the service provider to unlimited financial claims without any monetary ceiling — one adverse judgment or settlement could exceed all contract revenue and threaten the business.",
+          "kind": "factual",
+          "status": "unknown",
+          "subject": "Master Services Agreement",
+          "aspect": "risks",
+          "expected": "Uncapped liability exposes the service provider to unlimited financial claims without any monetary ceiling — one adverse judgment or settlement could exceed all contract revenue and threaten the business.",
+          "verificationQuery": "What are the key risks of Master Services Agreement?",
+          "evidence": {
+            "via": "purchased",
+            "sourceId": "6121",
+            "url": "https://sepolia.etherscan.io/receipt/0xe8f5e484d5f74cb2d452d3438f816ed68baff2a9dd893fff3eb2dfe32727e605",
+            "ref": "0xe8f5e484d5f74cb2d452d3438f816ed68baff2a9dd893fff3eb2dfe32727e605",
+            "detail": "answer does not confirm \"Uncapped liability exposes the service provider to unlimited financial claims without any monetary ceiling — one adverse judgment or settlement could exceed all contract revenue and threaten the business.\" [miner TxLens #6121, 0.01 USDC]",
+            "capturedAt": "2026-12-03T17:07:41.136Z"
+          }
+        },
+        {
+          "id": "claim-1",
+          "text": "risks: Auto-renewal clause may perpetually extend the agreement unless a party affirmatively opts out before each renewal deadline, creating indefinite obligations and reducing negotiating leverage.",
+          "kind": "factual",
+          "status": "unknown",
+          "subject": "Master Services Agreement",
+          "aspect": "risks",
+          "expected": "Auto-renewal clause may perpetually extend the agreement unless a party affirmatively opts out before each renewal deadline, creating indefinite obligations and reducing negotiating leverage.",
+          "verificationQuery": "What are the key risks of Master Services Agreement?",
+          "evidence": {
+            "via": "purchased",
+            "sourceId": "20260828",
+            "url": "https://sepolia.etherscan.io/receipt/0x88c8876ab09ac0f63c5e435897e28fdd069204d4e1cb78390806fd562c1936a7",
+            "ref": "0x88c8876ab09ac0f63c5e435897e28fdd069204d4e1cb78390806fd562c1936a7",
+            "detail": "answer does not confirm \"Auto-renewal clause may perpetually extend the agreement unless a party affirmatively opts out before each renewal deadline, creating indefinite obligations and reducing negotiating leverage.\" [miner PREFLIGHT Infrastructure Signals #20260828, 0.01 USDC]",
+            "capturedAt": "2026-11-29T23:08:26.698Z"
+          }
+        },
+        {
+          "id": "claim-2",
+          "text": "risks: A 30-day termination-for-convenience period may be insufficient to unwind ongoing services, recover sunk costs, transition data or personnel, and resolve outstanding payment obligations without disruption.",
+          "kind": "factual",
+          "status": "unknown",
+          "subject": "Master Services Agreement",
+          "aspect": "risks",
+          "expected": "A 30-day termination-for-convenience period may be insufficient to unwind ongoing services, recover sunk costs, transition data or personnel, and resolve outstanding payment obligations without disruption.",
+          "verificationQuery": "What are the key risks of Master Services Agreement?",
+          "evidence": {
+            "via": "purchased",
+            "sourceId": "20260828",
+            "url": "https://sepolia.etherscan.io/receipt/0xd71e7600037a07cf2d1a1c2ad9afac3b969142b22501283e2fdb975c9556e3bb",
+            "ref": "0xd71e7600037a07cf2d1a1c2ad9afac3b969142b22501283e2fdb975c9556e3bb",
+            "detail": "answer does not confirm \"A 30-day termination-for-convenience period may be insufficient to unwind ongoing services, recover sunk costs, transition data or personnel, and resolve outstanding payment obligations without disruption.\" [miner PREFLIGHT Infrastructure Signals #20260828, 0.01 USDC]",
+            "capturedAt": "2026-11-29T23:08:38.984Z"
+          }
+        },
+        {
+          "id": "claim-3",
+          "text": "source: https://aircounsel.com/usa/blog/contract-review-lawyer-msa-liability-gaps | https://gruv.ai/blog/how-an-indemnification-clause-in-an-msa-can-create-unlimited-liability | https://www.lawinsider.com/clause/automatic-renewal | https://www.termscore.com/insights/clause-glossary/how-to-interpret-unilateral-termination-for-convenience-clause-master-service-agreements | https://www.respicio.ph/commentaries/master-services-agreement-msa-termination-how-30-day-notice-clauses-work",
+          "kind": "attribution",
+          "status": "supported",
+          "subject": "Master Services Agreement",
+          "aspect": "source",
+          "expected": "https://aircounsel.com/usa/blog/contract-review-lawyer-msa-liability-gaps | https://gruv.ai/blog/how-an-indemnification-clause-in-an-msa-can-create-unlimited-liability | https://www.lawinsider.com/clause/automatic-renewal | https://www.termscore.com/insights/clause-glossary/how-to-interpret-unilateral-termination-for-convenience-clause-master-service-agreements | https://www.respicio.ph/commentaries/master-services-agreement-msa-termination-how-30-day-notice-clauses-work",
+          "verificationQuery": "What is the official website of Master Services Agreement?",
+          "evidence": {
+            "via": "truth-source",
+            "sourceId": "https-source",
+            "url": "https://aircounsel.com/usa/blog/contract-review-lawyer-msa-liability-gaps",
+            "ref": "https://aircounsel.com/usa/blog/contract-review-lawyer-msa-liability-gaps",
+            "detail": "source reachable (HTTP 200) — 1 of 5 cited",
+            "capturedAt": "2026-12-04T05:53:21.844Z"
+          }
+        }
+      ],
+      "verdict": "needs-more-intelligence",
+      "missingInfo": [
+        "risks: Uncapped liability exposes the service provider to unlimited financial claims without any monetary ceiling — one adverse judgment or settlement could exceed all contract revenue and threaten the business.",
+        "risks: Auto-renewal clause may perpetually extend the agreement unless a party affirmatively opts out before each renewal deadline, creating indefinite obligations and reducing negotiating leverage.",
+        "risks: A 30-day termination-for-convenience period may be insufficient to unwind ongoing services, recover sunk costs, transition data or personnel, and resolve outstanding payment obligations without disruption."
+      ],
+      "receipts": [
+        {
+          "minerId": "6121",
+          "receiptHash": "0xe8f5e484d5f74cb2d452d3438f816ed68baff2a9dd893fff3eb2dfe32727e605",
+          "amountUsdc": 0.01,
+          "capturedAt": "2026-12-03T17:07:41.136Z"
+        },
+        {
+          "minerId": "20260828",
+          "receiptHash": "0x88c8876ab09ac0f63c5e435897e28fdd069204d4e1cb78390806fd562c1936a7",
+          "amountUsdc": 0.01,
+          "capturedAt": "2026-11-29T23:08:26.698Z"
+        },
+        {
+          "minerId": "20260828",
+          "receiptHash": "0xd71e7600037a07cf2d1a1c2ad9afac3b969142b22501283e2fdb975c9556e3bb",
+          "amountUsdc": 0.01,
+          "capturedAt": "2026-11-29T23:08:38.984Z"
+        }
+      ]
+    },
+    {
+      "id": "investment-memo",
+      "subject": "Notion Labs Inc.",
+      "task": "Write an investment memo for a Series B investment in Notion, the real collaboration and docs SaaS company. Do not ask questions; answer directly. Return a JSON object with fields: \"subject\", \"founded\" (year), \"headquarters\" (city), \"valuation_usd\" (latest known funding valuation), \"thesis\" (one sentence), and \"source\" (URLs). For any fact you cannot confirm, write \"Not found\". Never guess.",
+      "output": "Here is the investment memo for Notion:\n\n```json\n{\n  \"subject\": \"Notion (Notion Labs, Inc.)\",\n  \"founded\": \"2013\",\n  \"headquarters\": \"San Francisco\",\n  \"valuation_usd\": \"$11,000,000,000\",\n  \"thesis\": \"Notion has established itself as the dominant all-in-one workspace platform with over 100 million users and $600M+ ARR growing ~100% YoY, positioning it to become the operating system for knowledge work as AI-native productivity tools reshape the enterprise software landscape.\",\n  \"source\": [\n    \"https://en.wikipedia.org/wiki/Notion_(productivity_software)\",\n    \"https://www.notion.com/about\",\n    \"https://www.cbinsights.com/company/notion-labs\",\n    \"https://sacra.com/c/notion/\",\n    \"https://www.forbes.com/sites/annatong/2025/12/15/notion-kicks-off-employee-share-sale-at-11-billion-valuation-as-ai-accelerates-its-growth/\",\n    \"https://corpdigest.com/company/notion\",\n    \"https://exa.ai/exapedia/notion-labs-employees\"\n  ]\n}\n```\n\n**Key facts behind the memo:**\n\n- **Founded**: 2013 in San Francisco by Ivan Zhao and Simon Last.\n- **Headquarters**: San Francisco, California (685 Market Street).\n- **Valuation**: The latest known funding valuation is **$11 billion**, established in a January 2026 employee tender offer with participation from GIC, Sequoia Capital, and Index Ventures. The prior priced round was the $275M Series C in October 2021 at a $10 billion valuation led by Coatue and Sequoia.\n- **Revenue**: Forbes reported Notion passed $600M in annual recurring revenue as of December 2025, up from ~$300M in 2024 — roughly 100% YoY growth.\n- **Employees**: Notion self-reported approximately 1,000 employees as of September 2025.\n- **Total funding**: ~$343M raised across seed, Series A, Series B ($50M at $2B in 2020), and Series C rounds.\n\nAll facts are sourced from the URLs listed above; nothing is guessed.",
+      "claims": [
+        {
+          "id": "claim-0",
+          "text": "founded: 2013",
+          "kind": "timeline",
+          "status": "supported",
+          "subject": "Notion Labs Inc.",
+          "aspect": "founded",
+          "expected": "2013",
+          "verificationQuery": "When was Notion Labs Inc. founded?",
+          "evidence": {
+            "via": "purchased",
+            "sourceId": "6204",
+            "url": "https://sepolia.etherscan.io/receipt/0x9297a1ca66e3a57f01e2fdd8cc49f82a14d1de22e9ced5ed36005804b4eb2327",
+            "ref": "0x9297a1ca66e3a57f01e2fdd8cc49f82a14d1de22e9ced5ed36005804b4eb2327",
+            "detail": "answer confirms the year 2013 [miner ChainSight — Universal Intelligence & Data Oracle #6204, 0.01 USDC]",
+            "capturedAt": "2026-12-03T17:10:02.722Z"
+          }
+        },
+        {
+          "id": "claim-1",
+          "text": "headquarters: San Francisco",
+          "kind": "factual",
+          "status": "unknown",
+          "subject": "Notion Labs Inc.",
+          "aspect": "headquarters",
+          "expected": "San Francisco",
+          "verificationQuery": "Where is Notion Labs Inc. headquartered?",
+          "evidence": {
+            "via": "purchased",
+            "sourceId": "3022",
+            "url": "https://sepolia.etherscan.io/receipt/0xece88e9288e0e212715c251a21a9e7379f9b49ead6165acb75d9910ae8ef6fcb",
+            "ref": "0xece88e9288e0e212715c251a21a9e7379f9b49ead6165acb75d9910ae8ef6fcb",
+            "detail": "answer does not confirm \"San Francisco\" [miner Brandfetch Search #3022, 0.01 USDC]",
+            "capturedAt": "2026-12-03T17:10:13.632Z"
+          }
+        },
+        {
+          "id": "claim-2",
+          "text": "valuation_usd: $11,000,000,000",
+          "kind": "quantitative",
+          "status": "supported",
+          "subject": "Notion Labs Inc.",
+          "aspect": "valuation_usd",
+          "expected": "$11,000,000,000",
+          "verificationQuery": "What is the latest known valuation of Notion Labs Inc.?",
+          "evidence": {
+            "via": "purchased",
+            "sourceId": "6204",
+            "url": "https://sepolia.etherscan.io/receipt/0x3ef9d0fe272c9951be34a2ab7137f2607a640ec52b1ce3d67dea66961c4fde7e",
+            "ref": "0x3ef9d0fe272c9951be34a2ab7137f2607a640ec52b1ce3d67dea66961c4fde7e",
+            "detail": "answer confirms the value $11,000,000,000 [miner ChainSight — Universal Intelligence & Data Oracle #6204, 0.01 USDC]",
+            "capturedAt": "2026-12-03T17:10:26.368Z"
+          }
+        },
+        {
+          "id": "claim-3",
+          "text": "thesis: Notion has established itself as the dominant all-in-one workspace platform with over 100 million users and $600M+ ARR growing ~100% YoY, positioning it to become the operating system for knowledge work as AI-native productivity tools reshape the enterprise software landscape.",
+          "kind": "factual",
+          "status": "unknown",
+          "subject": "Notion Labs Inc.",
+          "aspect": "thesis",
+          "expected": "Notion has established itself as the dominant all-in-one workspace platform with over 100 million users and $600M+ ARR growing ~100% YoY, positioning it to become the operating system for knowledge work as AI-native productivity tools reshape the enterprise software landscape.",
+          "verificationQuery": "Would an investor consider investing in Notion Labs Inc.? Summarize the key reasons.",
+          "evidence": {
+            "via": "purchased",
+            "sourceId": "6204",
+            "url": "https://sepolia.etherscan.io/receipt/0x2505ac8e201d74e06e66bbd837fc12bf2fc7d0b86290fdcdae9833efd640a694",
+            "ref": "0x2505ac8e201d74e06e66bbd837fc12bf2fc7d0b86290fdcdae9833efd640a694",
+            "detail": "answer does not confirm \"Notion has established itself as the dominant all-in-one workspace platform with over 100 million users and $600M+ ARR growing ~100% YoY, positioning it to become the operating system for knowledge work as AI-native productivity tools reshape the enterprise software landscape.\" [miner ChainSight — Universal Intelligence & Data Oracle #6204, 0.01 USDC]",
+            "capturedAt": "2026-12-03T17:10:45.812Z"
+          }
+        },
+        {
+          "id": "claim-4",
+          "text": "source: https://en.wikipedia.org/wiki/Notion_(productivity_software)",
+          "kind": "attribution",
+          "status": "supported",
+          "subject": "Notion Labs Inc.",
+          "aspect": "source",
+          "expected": "https://en.wikipedia.org/wiki/Notion_(productivity_software)",
+          "verificationQuery": "What are the key points about Notion Labs Inc.?",
+          "evidence": {
+            "via": "truth-source",
+            "sourceId": "https-source",
+            "url": "https://en.wikipedia.org/wiki/Notion_(productivity_software)",
+            "ref": "https://en.wikipedia.org/wiki/Notion_(productivity_software)",
+            "detail": "source reachable (HTTP 200)",
+            "capturedAt": "2026-12-04T05:53:22.763Z"
+          }
+        },
+        {
+          "id": "claim-5",
+          "text": "source: https://www.notion.com/about",
+          "kind": "attribution",
+          "status": "supported",
+          "subject": "Notion Labs Inc.",
+          "aspect": "source",
+          "expected": "https://www.notion.com/about",
+          "verificationQuery": "What are the key points about Notion Labs Inc.?",
+          "evidence": {
+            "via": "truth-source",
+            "sourceId": "https-source",
+            "url": "https://www.notion.com/about",
+            "ref": "https://www.notion.com/about",
+            "detail": "source reachable (HTTP 200)",
+            "capturedAt": "2026-12-04T05:53:23.025Z"
+          }
+        },
+        {
+          "id": "claim-6",
+          "text": "source: https://www.cbinsights.com/company/notion-labs",
+          "kind": "attribution",
+          "status": "supported",
+          "subject": "Notion Labs Inc.",
+          "aspect": "source",
+          "expected": "https://www.cbinsights.com/company/notion-labs",
+          "verificationQuery": "What are the key points about Notion Labs Inc.?",
+          "evidence": {
+            "via": "truth-source",
+            "sourceId": "https-source",
+            "url": "https://www.cbinsights.com/company/notion-labs",
+            "ref": "https://www.cbinsights.com/company/notion-labs",
+            "detail": "source reachable (HTTP 200)",
+            "capturedAt": "2026-12-04T05:53:23.802Z"
+          }
+        },
+        {
+          "id": "claim-7",
+          "text": "source: https://sacra.com/c/notion/",
+          "kind": "attribution",
+          "status": "supported",
+          "subject": "Notion Labs Inc.",
+          "aspect": "source",
+          "expected": "https://sacra.com/c/notion/",
+          "verificationQuery": "What are the key points about Notion Labs Inc.?",
+          "evidence": {
+            "via": "truth-source",
+            "sourceId": "https-source",
+            "url": "https://sacra.com/c/notion/",
+            "ref": "https://sacra.com/c/notion/",
+            "detail": "source reachable (HTTP 200)",
+            "capturedAt": "2026-12-04T05:53:25.717Z"
+          }
+        },
+        {
+          "id": "claim-8",
+          "text": "source: https://www.forbes.com/sites/annatong/2025/12/15/notion-kicks-off-employee-share-sale-at-11-billion-valuation-as-ai-accelerates-its-growth/",
+          "kind": "attribution",
+          "status": "unknown",
+          "subject": "Notion Labs Inc.",
+          "aspect": "source",
+          "expected": "https://www.forbes.com/sites/annatong/2025/12/15/notion-kicks-off-employee-share-sale-at-11-billion-valuation-as-ai-accelerates-its-growth/",
+          "verificationQuery": "What are the key points about Notion Labs Inc.?",
+          "evidence": {
+            "via": "truth-source",
+            "sourceId": "https-source",
+            "url": "https://www.forbes.com/sites/annatong/2025/12/15/notion-kicks-off-employee-share-sale-at-11-billion-valuation-as-ai-accelerates-its-growth/",
+            "ref": "https://www.forbes.com/sites/annatong/2025/12/15/notion-kicks-off-employee-share-sale-at-11-billion-valuation-as-ai-accelerates-its-growth/",
+            "detail": "cited sources block automated checks: https://www.forbes.com/sites/annatong/2025/12/15/notion-kicks-off-employee-share-sale-at-11-billion-valuation-as-ai-accelerates-its-growth/ -> HTTP 403",
+            "capturedAt": "2026-12-04T05:53:25.941Z"
+          }
+        },
+        {
+          "id": "claim-9",
+          "text": "source: https://corpdigest.com/company/notion",
+          "kind": "attribution",
+          "status": "supported",
+          "subject": "Notion Labs Inc.",
+          "aspect": "source",
+          "expected": "https://corpdigest.com/company/notion",
+          "verificationQuery": "What are the key points about Notion Labs Inc.?",
+          "evidence": {
+            "via": "truth-source",
+            "sourceId": "https-source",
+            "url": "https://corpdigest.com/company/notion",
+            "ref": "https://corpdigest.com/company/notion",
+            "detail": "source reachable (HTTP 200)",
+            "capturedAt": "2026-12-04T05:53:26.658Z"
+          }
+        },
+        {
+          "id": "claim-10",
+          "text": "source: https://exa.ai/exapedia/notion-labs-employees",
+          "kind": "attribution",
+          "status": "supported",
+          "subject": "Notion Labs Inc.",
+          "aspect": "source",
+          "expected": "https://exa.ai/exapedia/notion-labs-employees",
+          "verificationQuery": "What are the key points about Notion Labs Inc.?",
+          "evidence": {
+            "via": "truth-source",
+            "sourceId": "https-source",
+            "url": "https://exa.ai/exapedia/notion-labs-employees",
+            "ref": "https://exa.ai/exapedia/notion-labs-employees",
+            "detail": "source reachable (HTTP 200)",
+            "capturedAt": "2026-12-04T05:53:27.575Z"
+          }
+        }
+      ],
+      "verdict": "needs-more-intelligence",
+      "missingInfo": [
+        "headquarters: San Francisco",
+        "thesis: Notion has established itself as the dominant all-in-one workspace platform with over 100 million users and $600M+ ARR growing ~100% YoY, positioning it to become the operating system for knowledge work as AI-native productivity tools reshape the enterprise software landscape.",
+        "source: https://www.forbes.com/sites/annatong/2025/12/15/notion-kicks-off-employee-share-sale-at-11-billion-valuation-as-ai-accelerates-its-growth/"
+      ],
+      "receipts": [
+        {
+          "minerId": "6204",
+          "receiptHash": "0x9297a1ca66e3a57f01e2fdd8cc49f82a14d1de22e9ced5ed36005804b4eb2327",
+          "amountUsdc": 0.01,
+          "capturedAt": "2026-12-03T17:10:02.722Z"
+        },
+        {
+          "minerId": "3022",
+          "receiptHash": "0xece88e9288e0e212715c251a21a9e7379f9b49ead6165acb75d9910ae8ef6fcb",
+          "amountUsdc": 0.01,
+          "capturedAt": "2026-12-03T17:10:13.632Z"
+        },
+        {
+          "minerId": "6204",
+          "receiptHash": "0x3ef9d0fe272c9951be34a2ab7137f2607a640ec52b1ce3d67dea66961c4fde7e",
+          "amountUsdc": 0.01,
+          "capturedAt": "2026-12-03T17:10:26.368Z"
+        },
+        {
+          "minerId": "6204",
+          "receiptHash": "0x2505ac8e201d74e06e66bbd837fc12bf2fc7d0b86290fdcdae9833efd640a694",
+          "amountUsdc": 0.01,
+          "capturedAt": "2026-12-03T17:10:45.812Z"
+        }
+      ]
+    }
+  ]
+}
